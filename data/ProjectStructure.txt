@@ -1,0 +1,46 @@
+.
+├── config
+│   ├── config-quick-test.json
+│   └── config.json
+├── containers
+│   ├── data-cleaner
+│   ├── data-collector
+│   └── ml-analyzer
+├── data
+│   ├── Denmark_agri_audit.csv
+│   ├── feature_importance.png
+│   ├── ProjectStructure.txt
+│   ├── regional_ranking.png
+│   ├── restoration_gap_analysis.png
+│   ├── Screenshot 2026-01-16 at 2.00.37 PM.png
+│   ├── South_Jutland_gap_analysis.png
+│   └── West_Zealand_gap_analysis.png
+├── docs
+│   └── project-summary.md
+├── GEE-AUTH-GUIDE.md
+├── LICENSE.md
+├── main.nf
+├── nextflow.config
+├── README.md
+├── reports
+│   ├── report.html
+│   └── timeline.html
+├── requirements.txt
+└── work
+    ├── 0e
+    ├── 2b
+    ├── 38
+    ├── 4f
+    ├── 50
+    ├── 62
+    ├── 6f
+    ├── 84
+    ├── 87
+    ├── 96
+    ├── 9e
+    ├── c3
+    ├── d5
+    ├── e0
+    └── ea
+
+25 directories, 19 files

@@ -143,6 +143,11 @@ for i, (region, gap) in enumerate(ranking.items(), 1):
 target_region = ranking.index[0]  # Most negative
 resilient_region = ranking.index[-1] # Least negative
 
+# Set up matplotlib to work in container environment
+plt.switch_backend('Agg')
+sns.set_style("whitegrid")
+sns.set_palette("husl")
+
 def plot_gap(region_name, ax):
     subset = audit_df[audit_df['Region'] == region_name]
     sns.lineplot(x='Year', y='NDVI', data=subset, label='Actual (Satellite)', marker='o', ax=ax, color='blue')
@@ -155,7 +160,50 @@ def plot_gap(region_name, ax):
     ax.set_title(f"Gap Analysis: {region_name}")
     ax.set_ylabel("NDVI")
 
+# Create gap analysis plots
+print("📊 Generating restoration gap analysis visualizations...")
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
 plot_gap(target_region, ax1)
 plot_gap(resilient_region, ax2)
-plt.show()
+plt.tight_layout()
+plt.savefig('data/restoration_gap_analysis.png', dpi=300, bbox_inches='tight')
+plt.close()
+
+# Create feature importance plot
+print("📊 Generating feature importance visualization...")
+feature_names = ['Temperature', 'Precipitation', 'Humidity', 'SoilMoisture', 'Region_ID']
+importance_df = pd.DataFrame({
+    'Feature': feature_names,
+    'Importance': best_rf.feature_importances_
+}).sort_values('Importance', ascending=True)
+
+plt.figure(figsize=(10, 6))
+sns.barplot(data=importance_df, x='Importance', y='Feature', palette='viridis')
+plt.title('Random Forest Feature Importance\nDriving Agricultural Restoration Potential')
+plt.xlabel('Importance Score')
+plt.tight_layout()
+plt.savefig('data/feature_importance.png', dpi=300, bbox_inches='tight')
+plt.close()
+
+# Create regional comparison plot
+print("📊 Generating regional restoration ranking visualization...")
+ranking_df = pd.DataFrame({
+    'Region': ranking.index,
+    'Restoration_Gap': ranking.values
+})
+
+plt.figure(figsize=(12, 6))
+colors = ['green' if gap > -0.01 else 'orange' for gap in ranking_df['Restoration_Gap']]
+sns.barplot(data=ranking_df, x='Region', y='Restoration_Gap', palette=colors)
+plt.title('Regional Restoration Priority Ranking\nNegative = Higher Priority')
+plt.ylabel('NDVI Efficiency Gap')
+plt.xticks(rotation=45, ha='right')
+plt.axhline(y=0, color='black', linestyle='--', alpha=0.7)
+plt.tight_layout()
+plt.savefig('data/regional_ranking.png', dpi=300, bbox_inches='tight')
+plt.close()
+
+print("📊 All visualizations saved to data/ directory")
+print("   - restoration_gap_analysis.png")
+print("   - feature_importance.png")  
+print("   - regional_ranking.png")

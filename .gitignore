@@ -127,3 +127,5 @@ output/
 # Backup files
 *~
 *.orig
+
+generate_logo.py
