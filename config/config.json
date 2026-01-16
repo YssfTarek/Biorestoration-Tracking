@@ -1,0 +1,29 @@
+{
+  "project_settings": {
+    "gee_project": "euro-land",
+    "output_filename": "Denmark_agri_audit.csv",
+    "buffer_distance_km": 50
+  },
+  "regions": {
+    "West_Jutland_Sandy": [8.98, 56.13],
+    "South_Jutland_Clay": [9.30, 55.20],
+    "Funen_Garden": [10.38, 55.40],
+    "West_Zealand_Urban": [11.50, 55.60]
+  },
+  "time_periods": {
+    "data_collection": {
+      "start_year": 2014,
+      "end_year": 2024
+    },
+    "model_training": {
+      "training_years": [2014, 2015, 2016, 2017, 2018, 2019],
+      "audit_years": [2020, 2021, 2022, 2023, 2024]
+    }
+  },
+  "data_sources": {
+    "ndvi_collection": "MODIS/061/MOD13Q1",
+    "weather_collection": "ECMWF/ERA5_LAND/MONTHLY_AGGR",
+    "landcover_collection": "ESA/WorldCover/v200",
+    "cropland_class": 40
+  }
+}
